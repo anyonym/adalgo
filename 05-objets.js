@@ -41,7 +41,6 @@ export const trierParNom = (personnes) => {
 
 /**
  * [FACULTATIF]
- * [FACULTATIF]
  * Reçoit un tableau de { nom, ville } et retourne un objet dont les clés sont
  * les villes et les valeurs sont les tableaux de noms correspondants.
  * @param {{ nom: string, ville: string }[]} personnes
@@ -57,7 +56,6 @@ export const grouperParVille = (personnes) => {
 }
 
 /**
- * [FACULTATIF]
  * [FACULTATIF]
  * Reçoit un tableau de { nom, note } et retourne { moyenne, max, min }.
  * @param {{ nom: string, note: number }[]} notes
