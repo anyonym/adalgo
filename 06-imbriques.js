@@ -13,7 +13,14 @@
  * ]) → ["Ada", "Augusta", "Grace"]
  */
 export const tousLesPrenoms = (personnes) => {
-  // à compléter
+  const resultat = []
+
+  for (const personne of personnes) {
+    for (const prenom of personne.prenoms) {
+      resultat.push(prenom)
+    }
+  }
+  return resultat
 }
 
 /**
@@ -27,7 +34,21 @@ export const tousLesPrenoms = (personnes) => {
  * ]) → [{ nom: "Ada", total: 45 }, { nom: "Grace", total: 24 }]
  */
 export const totalPoints = (etudiantes) => {
-  // à compléter
+  const resultat = [];
+
+  for (const etudiante of etudiantes) {
+    let total = 0
+
+    for (const note of etudiante.notes) {
+      total += note
+    }
+    const nouvelleEtudiante = {
+      nom: etudiante.nom,
+      total: total
+    }
+    resultat.push(nouvelleEtudiante);
+  }
+  return resultat
 }
 
 /**
@@ -42,11 +63,25 @@ export const totalPoints = (etudiantes) => {
  * ], "JS") → ["Ada"]
  */
 export const aMaitriseCompetence = (etudiantes, competence) => {
-  // à compléter
+  const resultat = []
+
+  for (const etudiante of etudiantes) {
+    let trouvee = false
+
+    for (const competenceActuelle of etudiante.competences) {
+      if (competenceActuelle === competence) {
+        trouvee = true
+      }
+    }
+
+    if (trouvee === true) {
+      resultat.push(etudiante.nom)
+    }
+  }
+  return resultat
 }
 
 /**
- * [FACULTATIF]
  * [FACULTATIF]
  * Reçoit un tableau de { nom, taches } où taches est un tableau de { titre, terminee }.
  * Retourne les noms des projets qui ont au moins une tâche non terminée.
@@ -62,7 +97,6 @@ export const projetsEnRetard = (projets) => {
 }
 
 /**
- * [FACULTATIF]
  * [FACULTATIF]
  * Reçoit un tableau de { nom, notes } où notes est un tableau de nombres.
  * Calcule la moyenne de chaque étudiante, puis retourne :

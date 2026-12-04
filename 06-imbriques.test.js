@@ -5,15 +5,89 @@ import { tousLesPrenoms, totalPoints, aMaitriseCompetence, projetsEnRetard, resu
 // Pense aux cas limites : tableau vide, aucun résultat, un seul élément.
 
 describe("tousLesPrenoms", () => {
-  it.todo("à compléter")
+  it("récupère tous les prénoms de plusieurs personnes", () => {
+    const personnes = [
+      { nom: "Lovelace", prenoms: ["Ada", "Augusta"] },
+      { nom: "Hopper", prenoms: ["Grace"] }
+    ]
+    expect(tousLesPrenoms(personnes)).toEqual([
+      "Ada",
+      "Augusta",
+      "Grace"
+    ])
+  })
+
+  it("retourne un tableau vide si aucun prénom", () => {
+    const personnes = []
+    expect(tousLesPrenoms(personnes)).toEqual([])
+  })
+
+  it("conserve l'ordre des prénoms", () => {
+    const personnes = [
+      { nom: "Martin", prenoms: ["Paul", "Jean"] },
+      { nom: "Durand", prenoms: ["Marie", "Sophie"] }
+    ]
+    expect(tousLesPrenoms(personnes)).toEqual([
+      "Paul",
+      "Jean",
+      "Marie",
+      "Sophie"
+    ])
+  })
 })
 
 describe("totalPoints", () => {
-  it.todo("à compléter")
+  it("calcule le total des notes de plusieurs étudiantes", () => {
+    const etudiantes = [
+      { nom: "Ada", notes: [12, 15, 18] },
+      { nom: "Grace", notes: [10, 14] }
+    ] 
+    expect(totalPoints(etudiantes)).toEqual([
+      { nom: "Ada", total: 45 },
+      { nom: "Grace", total: 24 }
+    ])
+  })
+
+  it("calcule le total lorsqu'il y a une seule étudiante", () => {
+    const etudiantes = [
+      { nom: "Ada", notes: [12, 15, 18] }
+    ]
+    expect(totalPoints(etudiantes)).toEqual([
+      { nom: "Ada", total: 45 }
+    ])
+  })
 })
 
 describe("aMaitriseCompetence", () => {
-  it.todo("à compléter")
+  it("retourne les noms des étudiantes qui possèdent la compétence", () => {
+    const etudiantes = [
+      { nom: "Ada", competences: ["HTML", "CSS", "JS"] },
+      { nom: "Grace", competences: ["HTML", "Python"] }
+    ]
+    expect(aMaitriseCompetence(etudiantes, "JS")).toEqual([
+      "Ada"
+    ])
+  })
+
+  it("retourne plusieurs noms si plusieurs étudiantes possèdent la compétence", () => {
+    const etudiantes = [
+      { nom: "Ada", competences: ["HTML", "JS"] },
+      { nom: "Grace", competences: ["Python", "JS"] },
+      { nom: "Margaret", competences: ["CSS"] }
+    ]
+    expect(aMaitriseCompetence(etudiantes, "JS")).toEqual([
+      "Ada",
+      "Grace"
+    ])
+  })
+
+  it("retourne un tableau vide si aucune étudiante ne possède la compétence", () => {
+    const etudiantes = [
+      { nom: "Ada", competences: ["HTML", "CSS"] },
+      { nom: "Grace", competences: ["Python"] }
+    ]
+    expect(aMaitriseCompetence(etudiantes, "JS")).toEqual([])
+  })
 })
 
 describe("projetsEnRetard", () => {
