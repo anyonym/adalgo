@@ -21,8 +21,8 @@ export const fullName = (personne) => {
  *          → [{ nom: "Ada", age: 28 }]
  */
 export const filtrerParAge = (personnes, ageMin) => {
-    return personnes.filter(personne => personne.age >= ageMin);
-};
+    return personnes.filter(personne => personne.age >= ageMin)
+}
 
 /**
  * Reçoit un tableau de { nom, ... } et retourne le tableau trié par ordre alphabétique du nom.
@@ -33,14 +33,11 @@ export const filtrerParAge = (personnes, ageMin) => {
  */
 export const trierParNom = (personnes) => {
   const resultat = [...personnes];
-
     resultat.sort((a, b) => a.nom.localeCompare(b.nom))
-
     return resultat
 }
 
 /**
- * [FACULTATIF]
  * [FACULTATIF]
  * Reçoit un tableau de { nom, ville } et retourne un objet dont les clés sont
  * les villes et les valeurs sont les tableaux de noms correspondants.
@@ -53,11 +50,22 @@ export const trierParNom = (personnes) => {
  * ]) → { Paris: ["Ada", "Grace"], Lyon: ["Alan"] }
  */
 export const grouperParVille = (personnes) => {
-  // à compléter
+    let resultat = {}
+
+    for (let i = 0; i < personnes.length; i++) {
+        let ville = personnes[i].ville
+        let nom = personnes[i].nom
+        // Vérifier si la ville existe déjà
+        if (resultat[ville] === undefined) {
+            resultat[ville] = []
+        }
+        // Ajouter le nom dans le tableau de la ville
+        resultat[ville].push(nom)
+    }
+    return resultat
 }
 
 /**
- * [FACULTATIF]
  * [FACULTATIF]
  * Reçoit un tableau de { nom, note } et retourne { moyenne, max, min }.
  * @param {{ nom: string, note: number }[]} notes
@@ -66,7 +74,38 @@ export const grouperParVille = (personnes) => {
  *          → { moyenne: 15, max: 18, min: 12 }
  */
 export const statistiques = (notes) => {
-  // à compléter
+    if (notes.length === 0) {
+        return {
+            moyenne: 0,
+            max: 0,
+            min: 0
+        }
+    }
+
+    let somme = 0;
+    let max = notes[0].note
+    let min = notes[0].note
+
+    for (let i = 0; i < notes.length; i++) {
+        let note = notes[i].note
+        somme += note;
+
+        if (note > max) {
+            max = note;
+        }
+
+        if (note < min) {
+            min = note;
+        }
+    }
+
+    let moyenne = somme / notes.length
+
+    return {
+        moyenne: moyenne,
+        max: max,
+        min: min
+    }
 }
 
 /**
@@ -77,7 +116,12 @@ export const statistiques = (notes) => {
  * @example prixTotal([{ nom: "livre", prix: 15 }, { nom: "jeu", prix: 40 }]) → 55
  */
 export const prixTotal = (cadeaux) => {
-  // à compléter
+  let total = 0;
+
+  for (const cadeau of cadeaux) {
+    total += cadeau.prix;
+  }
+  return total
 }
 
 /**
@@ -88,5 +132,13 @@ export const prixTotal = (cadeaux) => {
  * @example plusCher([{ nom: "livre", prix: 15 }, { nom: "jeu", prix: 40 }]) → "jeu"
  */
 export const plusCher = (cadeaux) => {
-  // à compléter
+  let cadeauPlusCher = cadeaux[0]
+
+  for (const cadeau of cadeaux) {
+
+    if (cadeau.prix > cadeauPlusCher.prix) {
+      cadeauPlusCher = cadeau
+    }
+  }
+  return cadeauPlusCher.nom
 }
