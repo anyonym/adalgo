@@ -173,10 +173,42 @@ describe("statistiques", () => {
 
 // [FACULTATIF]
 describe("prixTotal", () => {
-  it.todo("à compléter")
+  it("additionne les prix de plusieurs cadeaux", () => {
+    const cadeaux = [
+      { nom: "livre", prix: 15 },
+      { nom: "jeu", prix: 40 }
+    ]
+    expect(prixTotal(cadeaux)).toBe(55)
+  })
+
+  it("retourne le prix du cadeau lorsqu'il n'y en a qu'un", () => {
+    const cadeaux = [
+      { nom: "livre", prix: 15 }
+    ]
+    expect(prixTotal(cadeaux)).toBe(15);
+  })
+
+  it("retourne 0 lorsque le tableau est vide", () => {
+    const cadeaux = []
+    expect(prixTotal(cadeaux)).toBe(0);
+  })
 })
 
 // [FACULTATIF]
 describe("plusCher", () => {
-  it.todo("à compléter")
+  it("retourne le nom du cadeau le plus cher", () => {
+    const cadeaux = [
+      { nom: "livre", prix: 15 },
+      { nom: "jeu", prix: 40 },
+      { nom: "puzzle", prix: 25 }
+    ]
+    expect(plusCher(cadeaux)).toBe("jeu")
+  })
+
+  it("retourne le nom lorsqu'il n'y a qu'un seul cadeau", () => {
+    const cadeaux = [
+      { nom: "livre", prix: 15 }
+    ]
+    expect(plusCher(cadeaux)).toBe("livre")
+  })
 })

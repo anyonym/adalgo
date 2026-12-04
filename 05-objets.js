@@ -93,7 +93,7 @@ export const statistiques = (notes) => {
         if (note > max) {
             max = note;
         }
-        
+
         if (note < min) {
             min = note;
         }
@@ -116,7 +116,12 @@ export const statistiques = (notes) => {
  * @example prixTotal([{ nom: "livre", prix: 15 }, { nom: "jeu", prix: 40 }]) → 55
  */
 export const prixTotal = (cadeaux) => {
-  // à compléter
+  let total = 0;
+
+  for (const cadeau of cadeaux) {
+    total += cadeau.prix;
+  }
+  return total
 }
 
 /**
@@ -127,5 +132,13 @@ export const prixTotal = (cadeaux) => {
  * @example plusCher([{ nom: "livre", prix: 15 }, { nom: "jeu", prix: 40 }]) → "jeu"
  */
 export const plusCher = (cadeaux) => {
-  // à compléter
+  let cadeauPlusCher = cadeaux[0]
+
+  for (const cadeau of cadeaux) {
+
+    if (cadeau.prix > cadeauPlusCher.prix) {
+      cadeauPlusCher = cadeau
+    }
+  }
+  return cadeauPlusCher.nom
 }

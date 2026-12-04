@@ -140,17 +140,23 @@ FIN
 ## Exo 6
 
 ```text
-Algorithme pour 
+Algorithme pour calculer un total de prix depuis un tableau d'objets
 
 Variables
-
+cadeaux : [{OBJET}]
+cadeau : STR
+prix : NUMBER
+total : NUMBER
 
 INIT
-    LIRE
+    LIRE cadeaux
 START
-    DEBUT FUNCTION ... (...)
-        
-      
+    DEBUT FUNCTION prixTotal (cadeau)
+        total <- 0
+        POUR CHAQUE cadeau dans cadeaux FAIRE
+            AJOUTER le prix du cadeau à total
+        FIN POUR
+        RETURN total
     FIN FUNCTION
 FIN
 ```
@@ -158,17 +164,24 @@ FIN
 ## Exo 7
 
 ```text
-Algorithme pour 
+Algorithme pour recherche et identifier le cadeau le plus cher
 
 Variables
-
+cadeaux : [{OBJET}]
+cadeau : STR
+prix : NUMBER
 
 INIT
-    LIRE
+    LIRE cadeaux
 START
-    DEBUT FUNCTION ... (...)
-        
-      
+    DEBUT FUNCTION plusCher (cadeau)
+        cadeauPlusCher <- cadeau[0]
+        POUR CHAQUE cadeau dans cadeaux FAIRE
+            SI cadeau.prix > cadeauPlusCher.prix ALORS
+                cadeauplusCher <- cadeau
+            FIN SI
+        FIN POUR
+        RETURN cadeauPlusCher.nom      
     FIN FUNCTION
 FIN
 ```
