@@ -93,8 +93,19 @@ export const aMaitriseCompetence = (etudiantes, competence) => {
  * ]) → ["Adapage"]
  */
 export const projetsEnRetard = (projets) => {
-  // à compléter
+  const enRetard = [];
+  
+  for (const projet of projets) {
+    for (const tache of projet.taches) {
+      if (!tache.terminee) {
+        enRetard.push(projet.nom)
+        break // évite d'ajouter 2 fois le même projet
+      }
+    }
+  }
+  return enRetard
 }
+
 
 /**
  * [FACULTATIF]

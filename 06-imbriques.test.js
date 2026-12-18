@@ -90,8 +90,30 @@ describe("aMaitriseCompetence", () => {
   })
 })
 
-describe("projetsEnRetard", () => {
-  it.todo("à compléter")
+describe('projetsEnRetard', () => {
+  it('retourne uniquement les noms des projets ayant au moins une tâche non terminée', () => {
+    const projets = [
+      { nom: 'Adapage', taches: [{ titre: 'HTML', terminee: true }, { titre: 'CSS', terminee: false }]},
+      { nom: 'AdaQuiz', taches: [{ titre: 'JSON', terminee: true }]}
+    ]
+    expect(projetsEnRetard(projets)).toEqual(['Adapage'])
+  })
+
+  it("n'ajoute pas un projet en double s'il a plusieurs tâches non terminées", () => {
+    const projets = [
+      { nom: 'Adapehi',
+        taches: [{ titre: 'API', terminee: false }, { titre: 'Base de données', terminee: false }]
+      }
+    ]
+    expect(projetsEnRetard(projets)).toEqual(['Adapehi']);
+  })
+
+  it('retourne un tableau vide si tous les projets sont terminés', () => {
+    const projets = [
+      { nom: 'AdaQuiz', taches: [{ titre: 'JSON', terminee: true }]}
+    ]
+    expect(projetsEnRetard(projets)).toEqual([]);
+  })
 })
 
 describe("resumePromo", () => {

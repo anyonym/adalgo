@@ -63,14 +63,14 @@ Algorithme pour retourner un tableau d'objets contenant les noms d'étuidantes c
 
 Variables
 etudiantes : [{OBJET}]
-etudiante {OBJET}
+etudiante : {OBJET}
 competence : STR
 resultat : [STR]
 competenceActuelle : STR
 trouvee : BOOLEEN
 
 INIT
-    LIRE eudiantes
+    LIRE etudiantes
     LIRE competence
 START
     DEBUT FUNCTION aMaitriseCompetence (etudiantes)
@@ -92,6 +92,35 @@ FIN
 ```
 
 ## Exo 4
+```text
+Algorithme pour retourner les noms des projets qui présentent une tâche non terminée
+
+Variables
+projets : [{OBJET}] 
+taches : {OBJET}
+terminee : BOOLEEN
+nom : STR
+
+INIT
+    LIRE projets
+    LIRE taches
+START
+    DEBUT FUNCTION projetsEnRetard(projets)
+        enRetard ← []
+
+        POUR CHAQUE projet DANS projets FAIRE
+            POUR CHAQUE tache DANS projet.taches FAIRE
+                SI tache.terminee = false ALORS
+                    AJOUTER projet.nom à enRetard
+                FIN SI
+            FIN POUR
+        FIN POUR
+        RETOURNER enRetard
+    FIN FUNCTION
+FIN
+```
+
+## Exo 5
 ```text
 Algorithme pour 
 
