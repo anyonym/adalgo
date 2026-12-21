@@ -117,5 +117,97 @@ describe('projetsEnRetard', () => {
 })
 
 describe("resumePromo", () => {
-  it.todo("à compléter")
-})
+ it("doit retourner la meilleure, la moins bonne et la moyenne générale", () => {
+
+    const etudiantes = [
+      { nom: "Ada", notes: [18, 16, 20] },
+      { nom: "Grace", notes: [12, 14, 10] },
+      { nom: "Alan", notes: [15, 15, 15] }
+    ];
+
+    const resultat = resumePromo(etudiantes);
+
+    expect(resultat).toEqual({
+      meilleure: "Ada",
+      moinsBonne: "Grace",
+      moyenneGenerale: 15
+    });
+
+  });
+
+
+  it("doit fonctionner avec une seule étudiante", () => {
+
+    const etudiantes = [
+      { nom: "Ada", notes: [10, 15, 20] }
+    ];
+
+    const resultat = resumePromo(etudiantes);
+
+    expect(resultat).toEqual({
+      meilleure: "Ada",
+      moinsBonne: "Ada",
+      moyenneGenerale: 15
+    });
+
+  });
+
+
+  it("doit conserver la première étudiante en cas d'égalité", () => {
+
+    const etudiantes = [
+      { nom: "Ada", notes: [15, 15] },
+      { nom: "Grace", notes: [15, 15] }
+    ];
+
+    const resultat = resumePromo(etudiantes);
+
+    expect(resultat).toEqual({
+      meilleure: "Ada",
+      moinsBonne: "Ada",
+      moyenneGenerale: 15
+    });
+
+  });
+
+
+  it("doit calculer la moyenne des moyennes individuelles", () => {
+
+    const etudiantes = [
+      { nom: "Ada", notes: [20] },
+      { nom: "Grace", notes: [0, 0, 0] }
+    ];
+
+    const resultat = resumePromo(etudiantes);
+
+    expect(resultat).toEqual({
+      meilleure: "Ada",
+      moinsBonne: "Grace",
+      moyenneGenerale: 10
+    });
+
+  });
+
+
+  it("doit refuser une promotion vide", () => {
+
+    expect(() => resumePromo([])).toThrow(
+      "La promotion est vide"
+    );
+
+  });
+
+
+  it("doit refuser une étudiante sans note", () => {
+
+    const etudiantes = [
+      { nom: "Ada", notes: [] }
+    ];
+
+    expect(() => resumePromo(etudiantes)).toThrow(
+      "Une étudiante ne possède aucune note"
+    );
+
+  });
+
+});

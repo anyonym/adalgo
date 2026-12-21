@@ -105,7 +105,7 @@ INIT
     LIRE projets
     LIRE taches
 START
-    DEBUT FUNCTION projetsEnRetard(projets)
+    DEBUT FUNCTION projetsEnRetard (projets)
         enRetard ← []
 
         POUR CHAQUE projet DANS projets FAIRE
@@ -122,16 +122,63 @@ FIN
 
 ## Exo 5
 ```text
-Algorithme pour 
+Algorithme pour retourner le rang de classement des étudiantes d'une promotion, du meilleur au plus faible niveau, déterminé selon leur moyenne des notes
 
 Variables
-
+etudiantes : [{OBJET}]
+etudiante : {OBJET}
+notes : NUMBER
+nom : STR
 
 INIT
-    LIRE 
+    LIRE etudiantes
+    LIRE notes
 START
-    DEBUT FUNCTION ... (...)
-        
+    DEBUT FUNCTION resumePromo (etudiantes)
+      
+    SI etudiantes = [] 
+        RETURN "La promotion est vide"
+    FIN SI
+
+    meilleure = etudiantes[0]
+    moinsBonne = etudiantes[0]
+
+    sommeDesMoyennes = 0
+
+    moyenneMax = -Infini
+    moyenneMin = Infini
+
+    POUR CHAQUE etudiante dans etudiantes FAIRE
+
+        sommeNotes = 0
+
+        POUR CHAQUE note dans etudiante.notes
+            sommeNotes = sommeNotes + note
+        FIN POUR
+
+        moyenneEtudiante = sommeNotes / nombre de notes
+
+        sommeDesMoyennes = sommeDesMoyennes + moyenneEtudiante
+
+        SI moyenneEtudiante > moyenneMax
+            moyenneMax = moyenneEtudiante
+            meilleure = nom de l'étudiante
+        FIN SI
+
+        SI moyenneEtudiante < moyenneMin
+            moyenneMin = moyenneEtudiante
+            moinsBonne = nom de l'étudiante
+        FIN SI
+
+    FIN POUR
+
+    moyenneGenerale = sommeDesMoyennes / nombre d'étudiantes
+
+    RETOURNER {
+        meilleure,
+        moinsBonne,
+        moyenneGenerale
+    }
     FIN FUNCTION
 FIN
 ```
