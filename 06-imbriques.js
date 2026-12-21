@@ -93,8 +93,19 @@ export const aMaitriseCompetence = (etudiantes, competence) => {
  * ]) → ["Adapage"]
  */
 export const projetsEnRetard = (projets) => {
-  // à compléter
+  const enRetard = [];
+  
+  for (const projet of projets) {
+    for (const tache of projet.taches) {
+      if (!tache.terminee) {
+        enRetard.push(projet.nom)
+        break // évite d'ajouter 2 fois le même projet
+      }
+    }
+  }
+  return enRetard
 }
+
 
 /**
  * [FACULTATIF]
@@ -112,5 +123,64 @@ export const projetsEnRetard = (projets) => {
  * ]) → { meilleure: "Ada", moinsBonne: "Grace", moyenneGenerale: 15 }
  */
 export const resumePromo = (etudiantes) => {
-  // à compléter
-}
+
+  // 1. Vérifier que le tableau contient des étudiantes
+  if (etudiantes.length === 0) {
+    throw new Error("La promotion est vide");
+  }
+
+  // 2. Initialiser les variables
+  let meilleure = "";
+  let moinsBonne = "";
+
+  let moyenneMax = -Infinity;
+  let moyenneMin = Infinity;
+
+  let sommeDesMoyennes = 0;
+
+  // 3. Parcourir toutes les étudiantes
+  for (let i = 0; i < etudiantes.length; i++) {
+
+    const etudiante = etudiantes[i];
+
+    // Vérifier que l'étudiante possède des notes
+    if (etudiante.notes.length === 0) {
+      throw new Error("Une étudiante ne possède aucune note");
+    }
+
+    // 4. Calculer la somme des notes
+    let sommeNotes = 0;
+
+    for (let j = 0; j < etudiante.notes.length; j++) {
+      sommeNotes = sommeNotes + etudiante.notes[j];
+    }
+
+    // 5. Calculer la moyenne individuelle
+    const moyenneEtudiante = sommeNotes / etudiante.notes.length;
+
+    // 6. Ajouter cette moyenne à la somme générale
+    sommeDesMoyennes = sommeDesMoyennes + moyenneEtudiante;
+
+    // 7. Rechercher la meilleure moyenne
+    if (moyenneEtudiante > moyenneMax) {
+      moyenneMax = moyenneEtudiante;
+      meilleure = etudiante.nom;
+    }
+
+    // 8. Rechercher la moins bonne moyenne
+    if (moyenneEtudiante < moyenneMin) {
+      moyenneMin = moyenneEtudiante;
+      moinsBonne = etudiante.nom;
+    }
+  }
+
+  // 9. Calculer la moyenne générale
+  const moyenneGenerale = sommeDesMoyennes / etudiantes.length;
+
+  // 10. Retourner le résultat
+  return {
+    meilleure: meilleure,
+    moinsBonne: moinsBonne,
+    moyenneGenerale: moyenneGenerale
+  };
+};

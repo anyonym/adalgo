@@ -63,14 +63,14 @@ Algorithme pour retourner un tableau d'objets contenant les noms d'étuidantes c
 
 Variables
 etudiantes : [{OBJET}]
-etudiante {OBJET}
+etudiante : {OBJET}
 competence : STR
 resultat : [STR]
 competenceActuelle : STR
 trouvee : BOOLEEN
 
 INIT
-    LIRE eudiantes
+    LIRE etudiantes
     LIRE competence
 START
     DEBUT FUNCTION aMaitriseCompetence (etudiantes)
@@ -93,16 +93,92 @@ FIN
 
 ## Exo 4
 ```text
-Algorithme pour 
+Algorithme pour retourner les noms des projets qui présentent une tâche non terminée
 
 Variables
-
+projets : [{OBJET}] 
+taches : {OBJET}
+terminee : BOOLEEN
+nom : STR
 
 INIT
-    LIRE 
+    LIRE projets
+    LIRE taches
 START
-    DEBUT FUNCTION ... (...)
-        
+    DEBUT FUNCTION projetsEnRetard (projets)
+        enRetard ← []
+
+        POUR CHAQUE projet DANS projets FAIRE
+            POUR CHAQUE tache DANS projet.taches FAIRE
+                SI tache.terminee = false ALORS
+                    AJOUTER projet.nom à enRetard
+                FIN SI
+            FIN POUR
+        FIN POUR
+        RETOURNER enRetard
+    FIN FUNCTION
+FIN
+```
+
+## Exo 5
+```text
+Algorithme pour retourner le rang de classement des étudiantes d'une promotion, du meilleur au plus faible niveau, déterminé selon leur moyenne des notes
+
+Variables
+etudiantes : [{OBJET}]
+etudiante : {OBJET}
+notes : NUMBER
+nom : STR
+
+INIT
+    LIRE etudiantes
+    LIRE notes
+START
+    DEBUT FUNCTION resumePromo (etudiantes)
+      
+    SI etudiantes = [] 
+        RETURN "La promotion est vide"
+    FIN SI
+
+    meilleure = etudiantes[0]
+    moinsBonne = etudiantes[0]
+
+    sommeDesMoyennes = 0
+
+    moyenneMax = -Infini
+    moyenneMin = Infini
+
+    POUR CHAQUE etudiante dans etudiantes FAIRE
+
+        sommeNotes = 0
+
+        POUR CHAQUE note dans etudiante.notes
+            sommeNotes = sommeNotes + note
+        FIN POUR
+
+        moyenneEtudiante = sommeNotes / nombre de notes
+
+        sommeDesMoyennes = sommeDesMoyennes + moyenneEtudiante
+
+        SI moyenneEtudiante > moyenneMax
+            moyenneMax = moyenneEtudiante
+            meilleure = nom de l'étudiante
+        FIN SI
+
+        SI moyenneEtudiante < moyenneMin
+            moyenneMin = moyenneEtudiante
+            moinsBonne = nom de l'étudiante
+        FIN SI
+
+    FIN POUR
+
+    moyenneGenerale = sommeDesMoyennes / nombre d'étudiantes
+
+    RETOURNER {
+        meilleure,
+        moinsBonne,
+        moyenneGenerale
+    }
     FIN FUNCTION
 FIN
 ```
